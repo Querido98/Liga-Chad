@@ -1,31 +1,36 @@
 package com.Proyecto.Servicios;
 
-import com.Proyecto.Futbol.Equipo;
-import com.Proyecto.Futbol.Suplentes;
-import com.Proyecto.Futbol.Titulares;
+import com.Proyecto.modelo.Equipo;
+import com.Proyecto.modelo.Jugador;
 
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.List;
 
 public class ExportadorCSV {
-    public static void exportarJugadoresAEquipoCSV(Equipo equipo, String Futbol) {
-        FileWriter writer = null;
-        try {
-            writer = new FileWriter(Futbol);
-            writer.write("Es titular SI/NO, Nombre, Edad, Cantidad de goles\n");
 
-            for (Titulares titulares : equipo.getTitulares()) {
-                writer.write("SI," + titulares.getNombre() + "," + titulares.getEdad() + "," + titulares.getCantidadDeGoles() + "\n");
+    public static void exportarJugadoresPorEquipo(List<Equipo> equipos, String rutaArchivo) {
+        try (FileWriter writer = new FileWriter(rutaArchivo)) {
+            writer.write("Equipo,Nombre,Edad,Posicion,Goles,Minutos Jugados\n");
+
+            for (Equipo equipo : equipos) {
+                for (Jugador jugador : equipo.getJugadores()) {
+                    writer.write(String.format(
+                            "%s,%s,%d,%S,%d\n",
+                            equipo.getNombre(),
+                            jugador.getNombre(),
+                            jugador.getEdad(),
+                            jugador.getPosicion(),
+                            jugador.getCantidadDeGoles(),
+                            jugador.getMinutosJugados()
+                    ));
+                }
             }
 
-            for (Suplentes suplentes : equipo.getSuplentes()) {
-                writer.write("NO," + suplentes.getNombre() + "," + suplentes.getEdad() + "," + suplentes.getCantidadDeGoles() + "\n");
-            }
+            System.out.println("Jugadores exportados correctamente a: " + rutaArchivo);
 
-            System.out.println("Jugadores Exportados correctamente a " + Futbol);
         } catch (IOException e) {
-            System.out.println("Error al exportar CSV: " + e.getMessage());
+            System.out.println("Error al exportar jugadores a CSV: " + e.getMessage());
         }
     }
 }
-

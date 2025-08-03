@@ -1,73 +1,48 @@
 package com.Proyecto;
 
-import com.Proyecto.Futbol.Equipo;
-import com.Proyecto.Futbol.Suplentes;
-import com.Proyecto.Futbol.Titulares;
-import com.Proyecto.Liga.RankingGoles;
+import com.Proyecto.modelo.Equipo;
 import com.Proyecto.Servicios.ExportadorCSV;
 import com.Proyecto.Utils.DatosDePrueba;
 import com.Proyecto.Utils.Imprimir;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class App {
-    private static final RankingGoles ranking = new RankingGoles();
 
     public static void main(String[] args) {
+
+        List<Equipo> equipos = DatosDePrueba.generarEquiposDePrueba();
         Scanner scanner = new Scanner(System.in);
 
-        Equipo equipoLocal = DatosDePrueba.crearEquipoManchester();
-        Equipo equipoVisitante = DatosDePrueba.crearEquipoBarcelona();
-
         int opcion;
+
         do {
-            Imprimir.mostrarMenu();
+            System.out.println("\nBienvenido a Liga Chad ");
+            System.out.println("1. Mostrar equipos y jugadores");
+            System.out.println("2. Promedio de goles por equipo");
+            System.out.println("3. Suplentes que no ingresaron");
+            System.out.println("4. Titular con más minutos por equipo");
+            System.out.println("5. Exportar jugadores a CSV");
+            System.out.println("0. Salir");
+            System.out.print("Seleccione una opción: ");
+
             opcion = scanner.nextInt();
-            scanner.nextLine(); // Limpiar buffer
+            System.out.println();
 
             switch (opcion) {
-                case 1:
-                    equipoLocal.mostrarTitulares();
-                    equipoLocal.mostrarSuplentes();
-                    equipoVisitante.mostrarTitulares();
-                    equipoVisitante.mostrarSuplentes();
-                    break;
-                case 2:
-                    Imprimir.mostrarRankingGoleadores(ranking);
-                    break;
-                case 3:
-                    Imprimir.mostrarTotalMinutosJugados(ranking);
-                    break;
-                case 4:
-                    ExportadorCSV.exportarJugadoresAEquipoCSV(equipoLocal, "equipoLocal.csv");
-                    ExportadorCSV.exportarJugadoresAEquipoCSV(equipoVisitante, "equipoVisitante.csv");
-                    System.out.println("Jugadores exportados correctamente.");
-                    break;
-                case 0:
-                    Imprimir.mensajeSalida();
-                    break;
-                default:
-                    Imprimir.mensajeOpcionInvalida();
+                case 1 -> Imprimir.mostrarEquipos(equipos);
+                case 2 -> Imprimir.mostrarPromedioGolesPorEquipo(equipos);
+                case 3 -> Imprimir.mostrarSuplentesNoIngresados(equipos);
+                case 4 -> Imprimir.mostrarTitularConMasMinutos(equipos);
+                case 5 -> ExportadorCSV.exportarJugadoresPorEquipo(equipos, "src/main/resources/jugadores.csv");
+                case 0 -> System.out.println("¡Hasta luego!");
+                default -> System.out.println("Opción no válida. Intente nuevamente.");
             }
 
         } while (opcion != 0);
 
         scanner.close();
     }
-
-    public static Titulares crearTitular(String nombre, int edad, int cantidadDeGoles, String posicion, Equipo equipo) {
-        return new Titulares(nombre, edad, cantidadDeGoles, 0, posicion, equipo);
-    }
-
-    public static Suplentes crearSuplente(String nombre, int edad, int cantidadDeGoles, String posicion, Equipo equipo) {
-        return new Suplentes(nombre, edad, cantidadDeGoles, 0, posicion, equipo);
-    }
-
-    public static void agregarGoleador(Titulares jugador, int cantidadGoles) {
-        if (jugador.getEquipo() != null) {
-            ranking.agregarGoleador(jugador, cantidadGoles);
-        } else {
-            System.out.println("El jugador no pertenece a ningún equipo.");
-        }
-    }
 }
+

@@ -1,38 +1,47 @@
 package com.Proyecto.Utils;
 
-import com.Proyecto.Futbol.Equipo;
-import com.Proyecto.Futbol.Suplentes;
-import com.Proyecto.Futbol.Titulares;
+import com.Proyecto.modelo.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class DatosDePrueba {
 
-    public static Equipo crearEquipoBarcelona() {
-        Equipo barcelona = new Equipo("Barcelona");
+    public static List<Equipo> generarEquiposDePrueba() {
+        List<Equipo> equipos = new ArrayList<>();
 
-        barcelona.agregarTitular(new Titulares("Lionel Messi", 24, 20, 0, "Delantero", barcelona));
-        barcelona.agregarTitular(new Titulares("Pedri", 20, 6, 0, "Centrocampista", barcelona));
-        barcelona.agregarTitular(new Titulares("Frenkie de Jong", 23, 8, 0, "Centrocampista", barcelona));
-        barcelona.agregarTitular(new Titulares("Araujo", 28, 2, 0, "Defensa", barcelona));
-        barcelona.agregarTitular(new Titulares("Marc-André ter Stegen", 28, 0, 0, "Portero", barcelona));
+        Equipo equipo1 = new Equipo("Los Halcones");
+        Equipo equipo2 = new Equipo("Tigres Rojos");
 
-        barcelona.agregarSuplente(new Suplentes("Ansu Fati", 21, 5, 0, "Delantero", barcelona));
-        barcelona.agregarSuplente(new Suplentes("Sergi Roberto", 31, 1, 0, "Centrocampista", barcelona));
 
-        return barcelona;
-    }
+        JugadorTitular t1 = new JugadorTitular("Carlos Pérez", 25, "Arquero", 400);
+        JugadorTitular t2 = new JugadorTitular("Martín Gómez", 27, "Defensor", 350);
+        JugadorTitular t3 = new JugadorTitular("Diego Torres", 24, "Mediocampista", 300);
+        JugadorTitular t4 = new JugadorTitular("Alejandro Díaz", 26, "Delantero", 280);
+        equipo1.agregarTitular(t1);
+        equipo1.agregarTitular(t2);
+        equipo1.agregarTitular(t3);
+        equipo1.agregarTitular(t4);
 
-    public static Equipo crearEquipoManchester() {
-        Equipo manchester = new Equipo("Manchester");
+        JugadorSuplente s1 = new JugadorSuplente("Luis Fernández", 22, "Delantero", 20);
+        equipo1.agregarSuplente(s1);
 
-        manchester.agregarTitular(new Titulares("Antony", 22, 7, 0, "Delantero", manchester));
-        manchester.agregarTitular(new Titulares("Bruno Fernandes", 28, 10, 0, "Centrocampista", manchester));
-        manchester.agregarTitular(new Titulares("Raphaël Varane", 30, 3, 0, "Defensa", manchester));
-        manchester.agregarTitular(new Titulares("Casemiro", 31, 4, 0, "Centrocampista", manchester));
-        manchester.agregarTitular(new Titulares("David de Gea", 32, 0, 0, "Portero", manchester));
 
-        manchester.agregarSuplente(new Suplentes("Marcus Rashford", 25, 6, 0, "Delantero", manchester));
-        manchester.agregarSuplente(new Suplentes("Jadon Sancho", 23, 2, 0, "Delantero", manchester));
+        JugadorTitular t5 = new JugadorTitular("Juan Ramírez", 28, "Arquero", 420);
+        JugadorTitular t6 = new JugadorTitular("Pablo Méndez", 26, "Defensor", 310);
+        JugadorTitular t7 = new JugadorTitular("Matías López", 25, "Mediocampista", 295);
+        JugadorTitular t8 = new JugadorTitular("Gonzalo Ríos", 23, "Delantero", 270);
+        equipo2.agregarTitular(t5);
+        equipo2.agregarTitular(t6);
+        equipo2.agregarTitular(t7);
+        equipo2.agregarTitular(t8);
 
-        return manchester;
+        JugadorSuplente s2 = new JugadorSuplente("Emiliano Ruiz", 21, "Mediocampista", 50);
+        equipo2.agregarSuplente(s2);
+
+        equipos.add(equipo1);
+        equipos.add(equipo2);
+
+        return equipos;
     }
 }

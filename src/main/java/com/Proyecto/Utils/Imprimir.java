@@ -1,41 +1,50 @@
 package com.Proyecto.Utils;
 
-import com.Proyecto.Liga.Goleador;
-import com.Proyecto.Liga.RankingGoles;
+import com.Proyecto.modelo.Equipo;
+import com.Proyecto.modelo.JugadorSuplente;
+import com.Proyecto.modelo.JugadorTitular;
+
+import java.util.List;
 
 public class Imprimir {
-    public static void mostrarMenu(){
-            System.out.println("1. Mostrar jugadores de ambos equipos");
-            System.out.println("2. Mostrar ranking de goleadores");
-            System.out.println("3. Mostrar total de minutos jugados");
-            System.out.println("4. Exportar jugadores de los equipos a CSV");
-            System.out.println("0. Salir");
-            System.out.print("Seleccione una opción: ");
-        }
 
-        public static void mensajeSalida() {
-            System.out.println("Gracias por usar el sistema.");
-        }
+    public static void mostrarEquipos(List<Equipo> equipos) {
+        for (Equipo equipo : equipos) {
+            System.out.println("Equipo: " + equipo.getNombre());
+            System.out.println("Titulares:");
+            equipo.getTitulares().forEach(System.out::println);
 
-        public static void mensajeOpcionInvalida() {
-            System.out.println("Opción inválida.");
-        }
+            System.out.println("Suplentes:");
+            equipo.getSuplentes().forEach(System.out::println);
 
-        public static void mostrarRankingGoleadores(RankingGoles ranking) {
-            System.out.println("\n--- Ranking de Goleadores ---");
-            for (Goleador g : ranking.obtenerRanking()) {
-                System.out.println(g.getNombre() + " - " + g.getGoles() + " goles");
-            }
-        }
-
-        public static void mostrarTotalMinutosJugados(RankingGoles ranking) {
-            int total = ranking.totalMinutosJugados();
-            System.out.println("\nTotal de minutos jugados por todos los goleadores: " + total + " minutos.");
-        }
-
-        @Override
-        public String toString() {
-            return "Imprimir []";
+            System.out.println("-------------------------");
         }
     }
 
+    public static void mostrarPromedioGolesPorEquipo(List<Equipo> equipos) {
+        for (Equipo equipo : equipos) {
+            double promedio = equipo.calcularPromedioGoles();
+            System.out.printf("Promedio de goles de %s: %.2f\n", equipo.getNombre(), promedio);
+        }
+    }
+
+    public static void mostrarSuplentesNoIngresados(List<Equipo> equipos) {
+        for (Equipo equipo : equipos) {
+            List<JugadorSuplente> noIngresados = equipo.suplentesNoIngresados();
+            if (!noIngresados.isEmpty()) {
+                System.out.println("Suplentes NO ingresados en " + equipo.getNombre() + ":");
+                noIngresados.forEach(System.out::println);
+            }
+        }
+    }
+
+    public static void mostrarTitularConMasMinutos(List<Equipo> equipos) {
+        for (Equipo equipo : equipos) {
+            JugadorTitular max = equipo.titularConMasMinutosJugados();
+            if (max != null) {
+                System.out.println("Titular con más minutos en " + equipo.getNombre() + ":");
+                System.out.println(max);
+            }
+        }
+    }
+}
